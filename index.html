@@ -251,15 +251,15 @@ add('cover',0,'bg-blue',0,SHAPES(120,540,800)+'<p class="eyebrow a" style="--i:0
 '開場約 1 分鐘。先不要提到任何遊戲。只問一個問題：你想過什麼樣的人生？停 3 秒，讓大家想一下，再自我介紹。','cover');
 
 /* 2 rules */
-const RC=[['1 萬','底價','每個項目，都從 1 萬元開始','c-yellow','💰'],['＋1 萬','每次加價','想要就舉手喊價，一次加 1 萬','c-pink','➕'],['舉手','價高者得','沒有人再加價，倒數三秒成交','c-mint','🙋‍♀️'],['不買','也可以','什麼都不買，1,000 萬現金留著','c-orange','🛡️']];
+const RC=[['10 萬','底價','每個項目，都從 10 萬元開始','c-yellow','💰'],['＋10 萬','每次加價','想要就舉手喊價，每次至少加 10 萬','c-pink','➕'],['舉手','價高者得','沒有人再加價，倒數三秒成交','c-mint','🙋‍♀️'],['不買','也可以','什麼都不買，1,000 萬現金留著','c-orange','🛡️']];
 add('rules',0,'bg-cream',5,'<p class="eyebrow a">規則</p><h2 class="a" style="--i:1">每個人，手上都有 <span class="pop">1,000 萬</span></h2><div class="grid g4">'+RC.map((c,i)=>'<div class="card '+c[3]+' rv" data-s="'+(i+1)+'" style="--rot:'+(i%2?2:-2)+'deg"><span class="hand">'+c[4]+'</span><p class="big">'+c[0]+'</p><h3>'+c[1]+'</h3><p class="lead">'+c[2]+'</p></div>').join('')+'</div><p class="note rv" data-s="5">拿出一張紙，記下：項目・成交價・剩下的現金</p>',
-'約 2 分鐘。發紙或請大家拿出紙。每點一下出現一條規則。說明規則後強調兩件事：一、每次只能加 1 萬；二、不買也是完全合理的選擇。目標：買到最多項目的人是贏家，但也可以留著現金。','rules');
+'約 2 分鐘。發紙或請大家拿出紙。每點一下出現一條規則。說明規則後強調兩件事：一、每次至少加 10 萬；二、不買也是完全合理的選擇。目標：買到最多項目的人是贏家，但也可以留著現金。','rules');
 
 /* 3-10 auction */
-const AU=[['🎤','參加偶像的演唱會','bg-yellow','暖身項目，約 1 分鐘。先示範節奏：「底價 1 萬，有人要嗎？」沒有人再加價就按 C 倒數三秒。成交後把成交價寫在白板上。'],['🫶','友情','bg-mint','留意有人出很高、有人覺得還好，先不評論，之後檢討再問為什麼。'],['😴','好好睡覺','bg-pink','提醒：1,000 萬代表時間，睡覺會跟念書、社團搶時間。'],['✨','自信心','bg-orange','這一項會連到後面「我的強項」那一頁。'],['🙈','不用跟別人比較','bg-mint','留意：社群時代很多人會在意比較。不要評論誰出價多少，只問「為什麼」。'],['🎓','考上理想的大學','bg-pink','她們現在最切身的事，也直接連到後面的科系。'],['💰','一輩子不愁錢','bg-orange','對金融社最有梗：錢本身也是一個要被出價的項目。可以順口問：錢可以買到前面哪幾項？'],['💼','夢想的<u>工作</u>','bg-yellow','最後一項，也是轉折：這個項目的出價，會直接帶到後面的 Dream Job 主題。']];
+const AU=[['🎤','參加偶像的演唱會','bg-yellow','暖身項目，約 1 分鐘。先示範節奏：「底價 10 萬，有人要嗎？」沒有人再加價就按 C 倒數三秒。成交後把成交價寫在白板上。'],['🫶','友情','bg-mint','留意有人出很高、有人覺得還好，先不評論，之後檢討再問為什麼。'],['😴','好好睡覺','bg-pink','提醒：1,000 萬代表時間，睡覺會跟念書、社團搶時間。'],['✨','自信心','bg-orange','這一項會連到後面「我的強項」那一頁。'],['🙈','不用跟別人比較','bg-mint','留意：社群時代很多人會在意比較。不要評論誰出價多少，只問「為什麼」。'],['🎓','考上理想的大學','bg-pink','她們現在最切身的事，也直接連到後面的科系。'],['💰','一輩子不愁錢','bg-orange','對金融社最有梗：錢本身也是一個要被出價的項目。可以順口問：錢可以買到前面哪幾項？'],['💼','夢想的<u>工作</u>','bg-yellow','最後一項，也是轉折：這個項目的出價，會直接帶到後面的 Dream Job 主題。']];
 AU.forEach((a,i)=>{
- add('a'+(i+1),1,a[2],0,'<p class="eyebrow a">第 '+(i+1)+' 項 ／ 共 8 項</p><div class="mid"><span class="emoji">'+a[0]+'</span><h1 class="item">'+a[1]+'</h1></div><div class="abot"><div><div class="pcard" title="點一下加價 1 萬"><div class="plab">底價</div><div class="pnum"><b>1</b><i>萬</i></div><div class="ring"></div></div></div><div style="text-align:right"><p class="rule">底價 1 萬元 ・ 每次加 1 萬元</p><div class="dots" style="justify-content:flex-end">'+Array.from({length:8},(_,k)=>'<i class="'+(k<i?'done':k===i?'cur':'')+'"></i>').join('')+'</div></div></div><div class="cd"><b></b></div><div class="sold"><div class="stamp"><b>成交！</b><span></span></div><div class="hammer">🔨</div></div><div class="cf"></div>',
- (a[3]?a[3]+' ':'')+'操作：↑ 加價 1 萬、↓ 減 1 萬、C 倒數 3 秒並蓋「成交」章。','auction');
+ add('a'+(i+1),1,a[2],0,'<p class="eyebrow a">第 '+(i+1)+' 項 ／ 共 8 項</p><div class="mid"><span class="emoji">'+a[0]+'</span><h1 class="item">'+a[1]+'</h1></div><div class="abot"><div><div class="pcard" title="點一下加價 10 萬"><div class="plab">底價</div><div class="pnum"><b>10</b><i>萬</i></div><div class="ring"></div></div></div><div style="text-align:right"><p class="rule">底價 10 萬元 ・ 每次至少加 10 萬元</p><div class="dots" style="justify-content:flex-end">'+Array.from({length:8},(_,k)=>'<i class="'+(k<i?'done':k===i?'cur':'')+'"></i>').join('')+'</div></div></div><div class="cd"><b></b></div><div class="sold"><div class="stamp"><b>成交！</b><span></span></div><div class="hammer">🔨</div></div><div class="cf"></div>',
+ (a[3]?a[3]+' ':'')+'操作：↑ 加價 10 萬、↓ 減 10 萬、C 倒數 3 秒並蓋「成交」章。','auction');
 });
 
 /* 11 debrief */
@@ -340,17 +340,17 @@ function setupSlide(el,i){
 function actionCtl(el){const ch=[...el.querySelectorAll('.chk')];return{step(n){ch.forEach((c,k)=>c.classList.toggle('t',n>=5&&k===3))}}}
 /* auction */
 function auction(el){
- let price=1,timers=[];
+ let price=10,timers=[];
  const num=el.querySelector('.pnum'),lab=el.querySelector('.plab'),ring=el.querySelector('.ring'),cd=el.querySelector('.cd'),cdb=cd.querySelector('b'),sold=el.querySelector('.sold'),cf=el.querySelector('.cf'),pc=el.querySelector('.pcard');
- function show(){num.querySelector('b').textContent=price;lab.textContent=price===1?'底價':'目前出價'}
+ function show(){num.querySelector('b').textContent=price;lab.textContent=price===10?'底價':'目前出價'}
  function bump(){num.classList.remove('bump');ring.classList.remove('go');void num.offsetWidth;num.classList.add('bump');ring.classList.add('go')}
  function clear(){timers.forEach(clearTimeout);timers=[];cd.classList.remove('on');sold.classList.remove('on')}
- function raise(d){clear();price=Math.max(1,price+d);show();bump()}
+ function raise(d){clear();price=Math.max(10,price+d);show();bump()}
  function confetti(){cf.innerHTML='';const cols=['#FF5C8A','#FFD93B','#33E3A4','#2D5BFF','#FF8A3D'];for(let k=0;k<46;k++){const s=document.createElement('s');const a=Math.random()*6.283,r=300+Math.random()*700;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',(Math.sin(a)*r-200)+'px');s.style.setProperty('--r',(Math.random()*900-450)+'deg');s.style.background=cols[k%5];cf.appendChild(s)}}
  function count(){clear();let k=3;cd.classList.add('on');(function tick(){cdb.style.animation='none';void cdb.offsetWidth;cdb.style.animation='';cdb.textContent=k;if(k>1){k--;timers.push(setTimeout(tick,900))}else timers.push(setTimeout(()=>{cd.classList.remove('on');sold.querySelector('span').textContent=price+' 萬元 成交';const st=sold.querySelector('.stamp'),hm=sold.querySelector('.hammer');[st,hm].forEach(x=>{x.style.animation='none';void x.offsetWidth;x.style.animation=''});sold.classList.add('on');confetti()},900))})()}
- pc.addEventListener('click',e=>{e.stopPropagation();raise(1)});
+ pc.addEventListener('click',e=>{e.stopPropagation();raise(10)});
  show();
- return{key(e){const k=e.key;if(k==='ArrowUp'||k==='+'||k==='='){raise(1);return true}if(k==='ArrowDown'||k==='-'){raise(-1);return true}if(k==='c'||k==='C'){count();return true}return false},destroy:clear,step(){}};
+ return{key(e){const k=e.key;if(k==='ArrowUp'||k==='+'||k==='='){raise(10);return true}if(k==='ArrowDown'||k==='-'){raise(-10);return true}if(k==='c'||k==='C'){count();return true}return false},destroy:clear,step(){}};
 }
 /* atomic */
 function atomic(el){
